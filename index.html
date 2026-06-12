@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TET Caffe</title>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <!-- Magnific (Flaticon) UI Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/all/all.min.css" rel="stylesheet">
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">TET<br>CAFFE</div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+      <span id="themeIcon"><i class="fi fi-rr-moon"></i></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active" onclick="setActive(this)">HOME</a></li>
+      <li><a href="#menu" onclick="setActive(this)">MENU</a></li>
+      <li><a href="#content" onclick="setActive(this)">ABOUT</a></li>
+      <li><a href="#comments" onclick="setActive(this)">REVIEWS</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMobileMenu()">☰</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <!-- Inline SVG Mascot Left (Cute Coffee Cup) -->
+  <svg class="hero-mascot mascot-left" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- Steam -->
+    <path d="M 90,40 Q 95,20 90,10 M 110,40 Q 115,20 110,10" stroke="var(--brown)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7">
+      <animate attributeName="d" values="M 90,40 Q 95,20 90,10 M 110,40 Q 115,20 110,10; M 95,40 Q 90,20 95,10 M 115,40 Q 110,20 115,10; M 90,40 Q 95,20 90,10 M 110,40 Q 115,20 110,10" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <!-- Cup Body -->
+    <path d="M 50,60 L 60,150 Q 62,170 100,170 Q 138,170 140,150 L 150,60 Z" fill="var(--light-brown)" />
+    <!-- Coffee top -->
+    <ellipse cx="100" cy="60" rx="50" ry="15" fill="var(--brown)" />
+    <ellipse cx="100" cy="60" rx="42" ry="10" fill="var(--dark-brown)" />
+    <!-- Cup Rim -->
+    <path d="M 46,60 C 46,55 154,55 154,60 C 154,65 46,65 46,60" fill="#fff" stroke="var(--light-brown)" stroke-width="2" />
+    <!-- Handle -->
+    <path d="M 145,80 C 175,80 175,130 141,130" fill="none" stroke="var(--light-brown)" stroke-width="12" stroke-linecap="round" />
+    <!-- Eyes -->
+    <circle cx="85" cy="100" r="6" fill="var(--dark-brown)" />
+    <circle cx="115" cy="100" r="6" fill="var(--dark-brown)" />
+    <circle cx="83" cy="98" r="2" fill="#fff" />
+    <circle cx="113" cy="98" r="2" fill="#fff" />
+    <!-- Cheeks -->
+    <circle cx="77" cy="108" r="5" fill="#e27a7a" opacity="0.6" />
+    <circle cx="123" cy="108" r="5" fill="#e27a7a" opacity="0.6" />
+    <!-- Smile -->
+    <path d="M 95,112 Q 100,118 105,112" stroke="var(--dark-brown)" stroke-width="4" stroke-linecap="round" fill="none" />
+    <!-- Small Bean Badge -->
+    <path d="M 100,132 C 94,132 92,138 100,144 C 108,138 106,132 100,132" fill="var(--dark-brown)" />
+    <path d="M 97,134 Q 100,138 103,142" stroke="#fff" stroke-width="1" fill="none" />
+  </svg>
+
+  <div class="hero-text">
+    <span>TET CAFFE</span>
+    <h1>Coffee &amp;<br>Bakery</h1>
+    <p>Nikmati kehangatan setiap seduhan kopi premium dan kelembutan roti panggang segar kami.</p>
+    <button class="btn-primary" style="margin-top:28px;" onclick="document.querySelector('#menu').scrollIntoView({behavior:'smooth'})"><i class="fi fi-rr-coffee"></i> Lihat Menu</button>
+  </div>
+
+  <!-- Inline SVG Mascot Right (Cute Coffee Mug) -->
+  <svg class="hero-mascot mascot-right" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- Steam -->
+    <path d="M 90,40 Q 85,25 90,10 M 110,40 Q 105,25 110,10" stroke="var(--brown)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7">
+      <animate attributeName="d" values="M 90,40 Q 85,25 90,10 M 110,40 Q 105,25 110,10; M 85,40 Q 90,25 85,10 M 105,40 Q 110,25 105,10; M 90,40 Q 85,25 90,10 M 110,40 Q 105,25 110,10" dur="2.5s" repeatCount="indefinite"/>
+    </path>
+    <!-- Mug Body -->
+    <path d="M 55,70 L 55,160 Q 55,175 75,175 L 125,175 Q 145,175 145,160 L 145,70 Z" fill="var(--brown)" />
+    <!-- Whipped cream/foam top -->
+    <path d="M 50,70 C 50,60 65,55 80,60 C 90,50 110,50 120,60 C 135,55 150,60 150,70 Z" fill="#fff" />
+    <!-- Mug Rim border -->
+    <path d="M 50,70 L 150,70" stroke="var(--dark-brown)" stroke-width="3" />
+    <!-- Eyes -->
+    <circle cx="85" cy="110" r="6" fill="#fff" />
+    <circle cx="115" cy="110" r="6" fill="#fff" />
+    <circle cx="87" cy="108" r="2" fill="var(--dark-brown)" />
+    <circle cx="117" cy="108" r="2" fill="var(--dark-brown)" />
+    <!-- Cheeks -->
+    <circle cx="75" cy="118" r="5" fill="#e27a7a" opacity="0.6" />
+    <circle cx="125" cy="118" r="5" fill="#e27a7a" opacity="0.6" />
+    <!-- Smile -->
+    <path d="M 95,122 Q 100,128 105,122" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" />
+  </svg>
+</section>
+
+<div class="checker-strip"></div>
+
+<!-- MENU -->
+<section id="menu">
+  <h2 class="section-title">Menu Kami</h2>
+  <p class="section-sub">Pilihan kopi premium, minuman segar, dan cemilan terbaik untuk harimu</p>
+
+  <!-- SEARCH & TABS (STICKY) -->
+  <div class="filter-search-container">
+    <div class="search-wrap">
+      <span class="search-icon"><i class="fi fi-rr-search"></i></span>
+      <input type="text" class="search-input" id="menuSearch" placeholder="Cari kopi, minuman, cemilan favoritmu..." oninput="handleSearch(this.value)" />
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="showCategory(this, 'all')">🌟 Semua</button>
+      <button class="menu-tab" onclick="showCategory(this, 'coffee')">☕ Kopi</button>
+      <button class="menu-tab" onclick="showCategory(this, 'drinks')">🥤 Minuman</button>
+      <button class="menu-tab" onclick="showCategory(this, 'snacks')">🍰 Cemilan</button>
+    </div>
+  </div>
+
+  <!-- MENU GRID (DYNAMIC RENDERING) -->
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<div class="checker-strip"></div>
+
+<!-- CONTENT / ABOUT -->
+<section id="content">
+  <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&h=400&fit=crop" alt="Suasana kafe TET Caffe"/>
+  <div class="content-text">
+    <h2>Tentang TET Caffe</h2>
+    <p>TET Caffe hadir sebagai ruang ketiga yang nyaman — tempat di mana Anda bisa bekerja, bersantai, atau sekadar berbagi cerita bersama orang terdekat.</p>
+    <p>Kami menggunakan biji kopi pilihan dari petani lokal Indonesia, diseduh secara presisi oleh barista berpengalaman kami. Setiap cangkir menyajikan rasa yang jujur.</p>
+    <button class="btn-primary" onclick="showToast('📍 Kunjungi kami di Jl. Kopi No. 1, Jakarta Barat!')"><i class="fi fi-rr-marker"></i> Temukan Kami</button>
+    &nbsp;
+    <button class="btn-primary" style="background:transparent; border:2px solid var(--cream);" onclick="document.querySelector('#menu').scrollIntoView({behavior:'smooth'})">Lihat Menu</button>
+  </div>
+</section>
+
+<div class="checker-strip"></div>
+
+<!-- REVIEWS -->
+<section id="comments">
+  <h2 class="section-title">Apa Kata Mereka?</h2>
+  <p class="section-sub">Ulasan jujur dari para penikmat rasa setia TET Caffe</p>
+  
+  <div class="comments-grid" id="commentsContainer"></div>
+  
+  <div class="comment-form">
+    <h3>Tulis Ulasanmu</h3>
+    <div class="form-group">
+      <label for="inputName">Nama Lengkap</label>
+      <input type="text" id="inputName" placeholder="Nama Anda..." />
+    </div>
+    <div class="form-group">
+      <label for="inputRating">Rating Kepuasan</label>
+      <select id="inputRating">
+        <option value="5">★★★★★ — Luar Biasa!</option>
+        <option value="4">★★★★☆ — Bagus</option>
+        <option value="3">★★★☆☆ — Cukup</option>
+        <option value="2">★★☆☆☆ — Kurang</option>
+        <option value="1">★☆☆☆☆ — Mengecewakan</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="inputComment">Ulasan Anda</label>
+      <textarea id="inputComment" placeholder="Ceritakan pengalaman tak terlupakanmu di TET Caffe..."></textarea>
+    </div>
+    <button class="btn-submit" onclick="submitComment()"><i class="fi fi-rr-envelope"></i> Kirim Ulasan</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 TET Caffe — Dibuat dengan ☕ dan cinta</p>
+  <p style="margin-top:6px; opacity:0.7;">Jl. Kopi No. 1, Jakarta &nbsp;|&nbsp; @tetcaffe &nbsp;|&nbsp; (021) 123-4567</p>
+</footer>
+
+<!-- FLOATING CART BUTTON -->
+<button class="cart-btn" onclick="openCart()" aria-label="Buka Keranjang Belanja">
+  <i class="fi fi-rr-shopping-cart"></i> Keranjang <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== CART MODAL ===== -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('cartModal')" aria-label="Tutup Modal"><i class="fi fi-rr-cross"></i></button>
+    <h2 class="modal-title"><i class="fi fi-rr-shopping-cart"></i> Keranjang Belanja</h2>
+
+    <div id="cartEmpty" style="text-align:center; padding:40px 0; color:var(--text-muted);">
+      <div style="font-size:60px; margin-bottom:12px;"><i class="fi fi-rr-shopping-cart-add"></i></div>
+      <p style="font-size:15px;">Keranjang belanja Anda masih kosong</p>
+    </div>
+
+    <div id="cartContent" style="display:none;">
+      <ul class="cart-list" id="cartList"></ul>
+
+      <div class="cart-total-row">
+        <span>Total Pesanan</span>
+        <span id="cartTotalPrice">Rp 0</span>
+      </div>
+
+      <!-- CHART / VISUALIZATION -->
+      <div class="chart-section">
+        <h4>📊 Statistik Porsi Pesanan</h4>
+        <div class="chart-bars" id="chartBars"></div>
+      </div>
+
+      <button class="btn-checkout" onclick="openPayment()"><i class="fi fi-rr-credit-card"></i> Lanjut ke Pembayaran</button>
+      <button class="btn-clear" onclick="clearCart()"><i class="fi fi-rr-trash"></i> Kosongkan Keranjang</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAYMENT MODAL ===== -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('payModal')" aria-label="Tutup Modal"><i class="fi fi-rr-cross"></i></button>
+
+    <!-- Form Pembayaran -->
+    <div id="payForm">
+      <h2 class="modal-title"><i class="fi fi-rr-credit-card"></i> Pembayaran</h2>
+
+      <div class="pay-summary" id="paySummary"></div>
+
+      <p style="font-size:14px; font-weight:700; color:var(--text-primary); margin-bottom:10px;">Metode Pembayaran:</p>
+      <div class="pay-methods">
+        <div class="pay-method" onclick="selectPayMethod(this,'cash')">
+          <span class="pay-icon"><i class="fi fi-rr-money-bill-wave"></i></span>Tunai / Kasir
+        </div>
+        <div class="pay-method" onclick="selectPayMethod(this,'qris')">
+          <span class="pay-icon"><i class="fi fi-rr-smartphone"></i></span>QRIS Instan
+        </div>
+        <div class="pay-method" onclick="selectPayMethod(this,'transfer')">
+          <span class="pay-icon"><i class="fi fi-rr-bank"></i></span>Transfer Bank
+        </div>
+        <div class="pay-method" onclick="selectPayMethod(this,'ewallet')">
+          <span class="pay-icon"><i class="fi fi-rr-credit-card"></i></span>E-Wallet
+        </div>
+      </div>
+
+      <div class="pay-detail-box" id="payDetailBox"></div>
+
+      <div class="form-group" style="margin-top:16px;">
+        <label for="payName">Nama Pemesan</label>
+        <input type="text" id="payName" placeholder="Nama Anda..." />
+      </div>
+      <div class="form-group">
+        <label for="payNote">Catatan Pesanan (opsional)</label>
+        <input type="text" id="payNote" placeholder="Contoh: Tanpa es batu, Less Sugar..." />
+      </div>
+
+      <button class="btn-pay" onclick="processPayment()">✅ Bayar Sekarang</button>
+    </div>
+
+    <!-- Layar Sukses -->
+    <div class="success-screen" id="paySuccess" style="display:none;">
+      <div class="success-icon"><i class="fi fi-rr-confetti" style="font-size: 64px; color: var(--accent);"></i></div>
+      <h3>Pembayaran Berhasil!</h3>
+      <p>Pesanan Anda telah diterima dan sedang disiapkan oleh barista terbaik kami.</p>
+      <div class="receipt-box" id="receiptBox"></div>
+      <button class="btn-checkout" onclick="finishPayment()">Kembali ke Menu ☕</button>
+    </div>
+  </div>
+</div>
+
+<!-- External Script -->
+<script src="script.js"></script>
+</body>
+</html>
